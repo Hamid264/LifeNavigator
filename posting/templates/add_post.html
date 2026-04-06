@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ✅ TOP AD -->
+<div class="add-form-ad-top">
+    <p><!-- Advertisement --></p>
+</div>
+
+<div class="add-form-container">
+
+    <div class="add-form-card">
+        <h1 class="add-form-title">➕ Create New Post</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Post Title -->
+            <div class="add-form-group">
+                {{ form.post_title.label_tag }}
+                {{ form.post_title }}
+            </div>
+
+            <!-- Message Body -->
+            <div class="add-form-group">
+                {{ form.post.label_tag }}
+                {{ form.post }}
+            </div>
+
+            <!-- Image Upload -->
+            <div class="add-form-group">
+                {{ form.image.label_tag }}
+                {{ form.image }}
+            </div>
+
+            <!-- Image Preview -->
+            <div id="image-preview" style="display:none; margin-bottom: 15px;">
+                <img id="preview-img" style="max-width:100%; border-radius:8px; margin-top:10px;">
+                <button type="button" onclick="removePreview()" style="margin-top:5px; padding:5px 10px; border:none; border-radius:5px; background-color:#f87171; color:white; cursor:pointer;">Remove</button>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="add-btn-primary">🚀 Post</button>
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ✅ BOTTOM AD -->
+<div class="add-form-ad-bottom">
+    <p><!-- Advertisement --></p>
+</div>
+
+<script>
+const imageInput = document.querySelector('input[type="file"]');
+const previewDiv = document.getElementById('image-preview');
+const previewImg = document.getElementById('preview-img');
+
+imageInput.addEventListener('change', function(event){
+    const file = event.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e){
+        previewImg.src = e.target.result;
+        previewDiv.style.display = 'block';
+    }
+    reader.readAsDataURL(file);
+});
+
+function removePreview(){
+    previewImg.src = '';
+    previewDiv.style.display = 'none';
+    imageInput.value = '';
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ✅ TOP AD -->
+<div class="delete-ad-top">
+    <p><!-- Advertisement --></p>
+</div>
+
+<h2 class="delete-page-title">Delete Blog Post</h2>
+
+<div class="delete-container">
+
+    <div class="delete-card">
+        <p class="delete-warning-text">
+            ⚠️ Are you sure you want to delete "<strong>{{ post.name }}</strong>"?
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="delete-actions">
+                <button type="submit" class="delete-btn-danger">Yes, Delete</button>
+                <a href="{% url 'posting:post_list' %}" class="delete-btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+</div>
+
+<!-- ✅ BOTTOM AD -->
+<div class="delete-ad-bottom">
+    <p><!-- Advertisement --></p>
+</div>
+
+{% endblock %}

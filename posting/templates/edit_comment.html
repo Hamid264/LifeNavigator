@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="edit-comment-container">
+
+    <!-- Top AdSense Space -->
+    <div style="margin-bottom: 20px; text-align:center;">
+        <!-- Google AdSense Ad Unit -->
+        <!-- Replace with your ad code -->
+        <div style="min-height:90px; border-radius:6px;">
+            <!-- Ad Space -->
+        </div>
+    </div>
+
+    {% if user.is_authenticated %}
+        <div class="edit-comment-card">
+            <h2 class="edit-comment-title">Edit Comment</h2>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label for="text">Your Comment</label>
+                <textarea name="text" id="text" rows="5" required>{{ comment.text }}</textarea>
+
+                <button type="submit" class="edit-comment-btn-submit">
+                    Save Changes
+                </button>
+            </form>
+        </div>
+    {% else %}
+        <p class="edit-comment-alert">You are not allowed to edit.</p>
+    {% endif %}
+
+    <!-- Bottom AdSense Space -->
+    <div style="margin-top: 25px; text-align:center;">
+        <!-- Google AdSense Ad Unit -->
+        <div style="min-height:90px; border-radius:6px;">
+            <!-- Ad Space -->
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

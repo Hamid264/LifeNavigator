@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ✅ TOP AD -->
+<div class="delete-comment-ad-top">
+    <p><!-- Advertisement --></p>
+</div>
+
+<div class="delete-comment-container">
+
+    {% if user.is_authenticated %}
+        <div class="delete-comment-card">
+            <p class="delete-comment-warning-text">⚠️ Are you sure you want to proceed?</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="delete-comment-actions">
+                    <button type="submit" class="delete-comment-btn-confirm">Yes</button>
+                    <a href="{% url 'posting:post_list' %}" class="delete-comment-btn-cancel">Cancel</a>
+                </div>
+            </form>
+        </div>
+    {% else %}
+        <p class="delete-comment-alert">You are not allowed to perform this action.</p>
+    {% endif %}
+
+</div>
+
+<!-- ✅ BOTTOM AD -->
+<div class="delete-comment-ad-bottom">
+    <p><!-- Advertisement --></p>
+</div>
+
+{% endblock %}

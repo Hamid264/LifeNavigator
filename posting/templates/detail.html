@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="detail-container">
+
+    <!-- Top Ad (optional) -->
+    <div class="detail-ad-top">
+        {# Placeholder for top AdSense or banner #}
+    </div>
+
+    <!-- POST -->
+    <div class="detail-post-card">
+        <h1 class="detail-article-title">{{ details.post_title }}</h1>
+
+        <div class="detail-article-body">
+            {{ details.post }}
+        </div>
+
+        {% if details.image %}
+        <div class="detail-posted-image">
+            <img src="{{ details.image.url }}" alt="Post image" class="detail-post-image">
+        </div>
+        {% endif %}
+
+        <p class="detail-meta">By <strong>{{ details.user }}</strong></p>
+        <p class="detail-meta">Created at {{ details.post_created_at }}</p>
+        <p class="detail-meta">Updated at {{ details.updated_at }}</p>
+
+        {% if request.user == details.user %}
+        <div class="detail-actions">
+            <a href="{% url 'posting:edit_post' details.id %}" class="detail-btn-action">Edit Post</a>
+            <a href="{% url 'posting:delete_post' details.id %}" class="detail-btn-delete">Delete Post</a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- COMMENTS -->
+    <div class="detail-comments-section">
+        <h3>Comments</h3>
+
+        {% for comment in comments %}
+        <div class="detail-comment">
+            <p class="comment-text">{{ comment.text }}</p>
+            <p class="comment-author">{{ comment.user.username }}</p>
+            <small class="comment-time">{{ comment.created_at }}</small>
+
+            <div class="detail-actions">
+                {% if request.user == comment.user %}
+                <a href="{% url 'posting:edit_comment' comment.id %}" class="detail-btn-action">Edit</a>
+                {% endif %}
+
+                {% if request.user == comment.user or request.user == details.user %}
+                <a href="{% url 'posting:delete_comment' comment.id %}" class="detail-btn-delete">Delete</a>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p>No comments yet.</p>
+        {% endfor %}
+    </div>
+
+    <!-- ADD COMMENT -->
+    <div class="detail-add-comment-card">
+        {% if user.is_authenticated %}
+        <h3>Add Comment</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <textarea name="text" placeholder="Write your comment..." required></textarea>
+            <button type="submit" class="detail-btn">Post Comment</button>
+        </form>
+        {% else %}
+        <p>You must be logged in to comment.</p>
+        {% endif %}
+    </div>
+
+    <!-- Bottom Ad (optional) -->
+    <div class="detail-ad-bottom">
+        {# Placeholder for bottom AdSense or banner #}
+    </div>
+
+    <a class="detail-back-link" href="{% url 'posting:post_list' %}">← Go back to the main page</a>
+
+</div>
+
+{% endblock %}
