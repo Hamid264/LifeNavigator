@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ✅ TOP AD -->
+<div class="user-search-ad-top">
+    <p><!-- place AD here --></p>
+</div>
+
+<div class="user-search-container">
+    
+    <h2 class="user-search-title">Find Users</h2>
+
+    <form method="GET" class="user-search-form">
+        <input 
+            type="text" 
+            name="q" 
+            placeholder="Search by username, email or phone"
+            value="{{ query }}"
+            class="user-search-input"
+        >
+        <button type="submit" class="user-search-btn">Search</button>
+    </form>
+
+    <div class="user-search-divider"></div>
+
+    <ul class="user-search-list">
+        {% for user in users %}
+
+            <!-- OPTIONAL: middle ad -->
+            {% if forloop.counter == 5 %}
+                <div class="user-search-ad-middle">
+                    <p><!-- place AD here --></p>
+                </div>
+            {% endif %}
+
+            <li class="user-search-card">
+
+                <div class="user-search-info">
+                    <a href="{% url 'resume:profile' user.id %}" class="user-search-username">
+                        {{ user.username }}
+                    </a>
+
+                    <div class="user-search-meta">
+                        <span>{{ user.email }}</span>
+
+                        {% if user.profile.phone %}
+                            <span>• {{ user.profile.phone }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="user-search-actions">
+                    <a href="{% url 'chat:start_chat' user.id %}" class="user-search-message-btn">
+                        Message
+                    </a>
+                </div>
+
+            </li>
+
+        {% empty %}
+            <li class="user-search-empty">No users found</li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+<!-- ✅ BOTTOM AD -->
+<div class="user-search-ad-bottom">
+    <p><!-- place AD here --></p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="chat-container">
+
+    <!-- Header -->
+    <div class="chat-header">
+        Chat with {{ other_user.username }}
+        {% if other_user.profile.is_online %}
+            <span class="chat-online-dot"></span>
+        {% endif %}
+    </div>
+
+    <!-- Messages -->
+    <div id="chat-chat-box" class="chat-box">
+        {% for msg in messages %}
+            <div class="chat-message {% if msg.sender == request.user %}chat-message-right{% else %}chat-message-left{% endif %}">
+                <div class="chat-message-sender">
+                    {% if msg.sender == request.user %}You{% else %}{{ msg.sender.username }}{% endif %}
+                </div>
+
+                {% if msg.content %}
+                    <div class="chat-message-content">{{ msg.content }}</div>
+                {% endif %}
+
+                {% if msg.image %}
+                    <img src="{{ msg.image.url }}" class="chat-image">
+                {% endif %}
+
+                <div class="chat-message-meta">
+                    <span class="chat-msg-time">{{ msg.timestamp|date:"M d, H:i" }}</span>
+                    {% if msg.sender == request.user %}
+                        {% if msg.is_seen %}seen{% else %}sent{% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Image Preview -->
+    <div id="chat-image-preview" style="display:none;">
+        <img id="chat-preview-img" class="chat-image-preview">
+        <button onclick="removeImage()">❌</button>
+    </div>
+
+    <!-- Input -->
+    <div class="chat-input">
+        <input id="chat-message-input" type="text" placeholder="Type a message..." />
+        <input id="chat-image-input" type="file" accept="image/*" onchange="previewImage(event)">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+</div>
+
+<script>
+const chatBox = document.getElementById("chat-chat-box");
+const chatInput = document.getElementById("chat-message-input");
+const chatImage = document.getElementById("chat-image-input");
+
+// Scroll to bottom
+function scrollToBottom() {
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+window.addEventListener("load", scrollToBottom);
+
+// Optional: Preview image
+function previewImage(event) {
+    const preview = document.getElementById("chat-image-preview");
+    const img = document.getElementById("chat-preview-img");
+    img.src = URL.createObjectURL(event.target.files[0]);
+    preview.style.display = "block";
+}
+function removeImage() {
+    chatImage.value = "";
+    document.getElementById("chat-image-preview").style.display = "none";
+}
+
+// Send message to Django
+function sendMessage() {
+    const content = chatInput.value.trim();
+    const imageFile = chatImage.files[0];
+
+    if (!content && !imageFile) return;
+
+    const formData = new FormData();
+    formData.append("content", content);
+    if (imageFile) formData.append("image", imageFile);
+
+    fetch("{% url 'chat:chat_room' room_id=room_id %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}"
+        },
+        body: formData
+    })
+    .then(res => {
+        if (res.ok) {
+            // Append message locally
+            const newMsg = document.createElement("div");
+            newMsg.className = "chat-message chat-message-right";
+            let innerHTML = `<div class="chat-message-sender">You</div>`;
+            if (content) innerHTML += `<div class="chat-message-content">${content}</div>`;
+            if (imageFile) innerHTML += `<div class="chat-message-content"><img src="${URL.createObjectURL(imageFile)}" class="chat-image"></div>`;
+            innerHTML += `<div class="chat-message-meta"><span class="chat-msg-time">Now</span> ✔</div>`;
+            newMsg.innerHTML = innerHTML;
+            chatBox.appendChild(newMsg);
+            scrollToBottom();
+
+            // Clear inputs
+            chatInput.value = "";
+            removeImage();
+        }
+    });
+}
+</script>
+
+{% endblock %}

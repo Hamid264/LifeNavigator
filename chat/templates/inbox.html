@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ✅ TOP AD (SAFE) -->
+<div class="inbox-ad-top">
+    <p><!-- place ad here --></p>
+</div>
+
+<div class="inbox-container">
+
+    <h2 class="inbox-title">Inbox - {{ request.user.username }}</h2>
+
+    <div class="inbox-list">
+
+        {% for item in inbox_data %}
+
+            <!-- OPTIONAL: Insert ad after few items -->
+            {% if forloop.counter == 4 %}
+                <div class="inbox-ad-middle">
+                    <p><!-- OPTIONAL: Insert ad after few items --></p>
+                </div>
+            {% endif %}
+
+            <a href="{% url 'chat:chat_room' item.conversation.id %}" class="inbox-chat-card-link">
+                <div class="inbox-chat-card">
+
+                    <div class="inbox-chat-left">
+                        <div class="inbox-avatar">
+                            {{ item.other_user.username|first|upper }}
+                            {% if item.other_user.profile.is_online %}
+                                <span class="inbox-online-dot"></span>
+                            {% endif %}
+                        </div>
+
+                        <div class="inbox-chat-info">
+                            <div class="inbox-username">
+                                {{ item.other_user.username }}
+                            </div>
+
+                            <div class="inbox-last-message">
+                                {% if item.last_message %}
+                                    {% if item.last_message.sender == request.user %}
+                                        <strong>You:</strong>
+                                    {% endif %}
+
+                                    {% if item.last_message.content %}
+                                        {{ item.last_message.content|truncatechars:35 }}
+                                    {% elif item.last_message.image %}
+                                        📷 Image
+                                    {% endif %}
+
+                                    <span class="inbox-msg-time">
+                                        {{ item.last_message.timestamp|date:"M d, H:i" }}
+                                    </span>
+                                {% else %}
+                                    No messages yet
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="inbox-chat-right">
+                        {% if item.unseen_count > 0 %}
+                            <span class="inbox-unread-badge">
+                                {% if item.unseen_count > 99 %}99+{% else %}{{ item.unseen_count }}{% endif %}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </a>
+
+        {% empty %}
+            <p class="inbox-empty">No conversations found</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<!-- ✅ BOTTOM AD (SAFE) -->
+<div class="inbox-ad-bottom">
+    <p><!-- place add here --></p>
+</div>
+
+{% endblock %}
