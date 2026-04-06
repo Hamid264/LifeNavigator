@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+
+    <!-- TOP AD -->
+    <div class="form-ad-container">
+        <div class="form-ad-box"><!-- place Ad Space --></div>
+    </div>
+
+    <div class="form-card">
+
+        <h2 class="form-title">Form</h2>
+
+        <form method="POST" class="form-styled-form" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="form-btn-primary">Save</button>
+        </form>
+
+        <div class="form-footer">
+            <a href="{% url 'resume:dashboard' %}" class="form-btn-link">← Back to Dashboard</a>
+        </div>
+
+    </div>
+
+    <!-- BOTTOM AD -->
+    <div class="form-ad-container">
+        <div class="form-ad-box"><!-- place Ad Space --></div>
+    </div>
+
+</div>
+{% endblock %}

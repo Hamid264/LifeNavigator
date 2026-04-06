@@ -1,0 +1,149 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block content %}
+<div class="dashboard-cv-container">
+
+  <!-- TOP AD -->
+  <div class="dashboard-ad-container">
+    <div class="dashboard-ad-box"><!---place ad here----></div>
+  </div>
+
+  <!-- Header -->
+  <div class="dashboard-cv-header">
+    <h1>My CV Dashboard</h1>
+  </div>
+
+  <!-- Download Section -->
+  <div class="dashboard-section dashboard-download-section">
+    <a class="dashboard-btn-link" href="{% url 'resume:download_pdf' %}" target="_blank">📄 PDF</a>
+    <a class="dashboard-btn-link" href="{% url 'resume:download_docx' %}">📝 DOCX</a>
+    <a class="dashboard-btn-link" href="{% url 'resume:download_europass' %}">🌍 Europass DOCX</a>
+    <a class="dashboard-btn-link" href="{% url 'resume:download_europass_pdf' %}">🌍 Europass PDF</a>
+  </div>
+
+  <div class="dashboard-cv-columns">
+
+    <!-- Left Column -->
+    <div class="dashboard-left-column dashboard-section dashboard-profile">
+      <h2>{{ user.get_full_name }}</h2>
+
+      {% if profile %}
+        <div class="dashboard-profile-header">
+          {% if profile.image %}
+            <img class="dashboard-profile-picture" src="{{ profile.image.url }}">
+          {% else %}
+            <img class="dashboard-profile-picture" src="{% static 'images/Screenshot_1.png' %}">
+          {% endif %}
+
+          <div class="dashboard-profile-info-header">
+            {% if profile.headline %}<h3>{{ profile.headline }}</h3>{% endif %}
+            {% if profile.summary %}<p>{{ profile.summary }}</p>{% endif %}
+          </div>
+        </div>
+
+        <div class="dashboard-profile-info">
+          {% if profile.email %}<p><strong>Email:</strong> {{ profile.email }}</p>{% endif %}
+          {% if profile.phone %}<p><strong>Phone:</strong> {{ profile.phone }}</p>{% endif %}
+          {% if profile.address %}<p><strong>Address:</strong> {{ profile.address }}</p>{% endif %}
+          {% if profile.website %}<p><strong>Website:</strong> {{ profile.website }}</p>{% endif %}
+          {% if profile.linkedin %}<p><strong>LinkedIn:</strong> {{ profile.linkedin }}</p>{% endif %}
+          {% if profile.github %}<p><strong>GitHub:</strong> {{ profile.github }}</p>{% endif %}
+        </div>
+
+        <a class="dashboard-btn-edit" href="{% url 'resume:edit_profile' %}">Edit Profile</a>
+      {% else %}
+        <p>No profile found.</p>
+        <a class="dashboard-btn-create" href="{% url 'resume:create_profile' %}">Create Profile</a>
+      {% endif %}
+    </div>
+
+    <!-- Right Column -->
+    <div class="dashboard-right-column">
+      <!-- Education -->
+      <div class="dashboard-section">
+        <h2>Education</h2>
+        <a class="dashboard-add-btn" href="{% url 'resume:add_education' %}">+ Add Education</a>
+
+        {% for edu in education %}
+          <div class="dashboard-item">
+            <p><strong>{{ edu.degree }}</strong> - {{ edu.institution }}</p>
+            <p>{{ edu.start_year }} - {{ edu.end_year }}</p>
+
+            <div class="dashboard-actions">
+              <a href="{% url 'resume:edit_education' edu.id %}">Edit</a>
+              <a href="{% url 'resume:delete_education' edu.id %}">Delete</a>
+            </div>
+          </div>
+        {% empty %}
+          <p>No education added.</p>
+        {% endfor %}
+      </div>
+
+      <!-- Experience -->
+      <div class="dashboard-section">
+        <h2>Experience</h2>
+        <a class="dashboard-add-btn" href="{% url 'resume:add_experience' %}">+ Add Experience</a>
+
+        {% for exp in experience %}
+          <div class="dashboard-item">
+            <p><strong>{{ exp.position }}</strong> at {{ exp.company }}</p>
+
+            <div class="dashboard-actions">
+              <a href="{% url 'resume:edit_experience' exp.id %}">Edit</a>
+              <a href="{% url 'resume:delete_experience' exp.id %}">Delete</a>
+            </div>
+          </div>
+        {% empty %}
+          <p>No experience added.</p>
+        {% endfor %}
+      </div>
+
+      <!-- Skills -->
+      <div class="dashboard-section">
+        <h2>Skills</h2>
+        <a class="dashboard-add-btn" href="{% url 'resume:add_skill' %}">+ Add Skill</a>
+
+        {% for skill in skills %}
+          <div class="dashboard-item">
+            <p>{{ skill.name }}</p>
+
+            <div class="dashboard-actions">
+              <a href="{% url 'resume:edit_skill' skill.id %}">Edit</a>
+              <a href="{% url 'resume:delete_skill' skill.id %}">Delete</a>
+            </div>
+          </div>
+        {% empty %}
+          <p>No skills added.</p>
+        {% endfor %}
+      </div>
+      <!-- others -->
+      <div class="dashboard-section">
+        <h2>Others</h2>
+        <a class="dashboard-add-btn" href="{% url 'resume:add_other' %}">+ Add Other</a>
+
+        {% for other in others %}
+          <div class="dashboard-item">
+            <p>{{ other.name }}</p>
+
+            <div class="dashboard-actions">
+              <a href="{% url 'resume:edit_other' other.id %}">Edit</a>
+              <a href="{% url 'resume:delete_other' other.id %}">Delete</a>
+            </div>
+          </div>
+        {% empty %}
+          <p>No others added.</p>
+        {% endfor %}
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM AD -->
+  <div class="dashboard-ad-container">
+    <div class="dashboard-ad-box"><!---place ad here----></div>
+  </div>
+
+</div>
+{% endblock %}

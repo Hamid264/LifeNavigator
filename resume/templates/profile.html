@@ -1,0 +1,95 @@
+{% extends 'base.html' %} 
+
+{% block content %}
+<div class="profile-container">
+
+    <!-- TOP AD -->
+    <div class="profile-ad-container">
+        <div class="profile-ad-box"><!-- Place Ad Space --></div>
+    </div>
+
+    <div class="profile-header">
+        <h1>{{ profile_user.username }}'s CV</h1>
+    </div>
+
+    {% if profile %}
+    <div class="profile-section">
+        <h2>{{ request.user.get_full_name }}</h2>
+
+        <div class="profile-grid">
+            {% if profile.address %}<p><strong>Address:</strong> {{ profile.address }}</p>{% endif %}
+            {% if profile.phone %}<p><strong>Phone:</strong> {{ profile.phone }}</p>{% endif %}
+            {% if profile.email %}<p><strong>Email:</strong> {{ profile.email }}</p>{% endif %}
+            {% if profile.website %}<p><strong>Website:</strong> {{ profile.website }}</p>{% endif %}
+            {% if profile.linkedin %}<p><strong>LinkedIn:</strong> {{ profile.linkedin }}</p>{% endif %}
+            {% if profile.github %}<p><strong>GitHub:</strong> {{ profile.github }}</p>{% endif %}
+        </div>
+
+        {% if profile.headline %}
+        <p class="profile-headline">{{ profile.headline }}</p>
+        {% endif %}
+
+        {% if profile.summary %}
+        <p class="profile-summary">{{ profile.summary }}</p>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- MID AD -->
+    <div class="profile-ad-container">
+        <div class="profile-ad-box"><!-- Place Ad Space --></div>
+    </div>
+
+    <div class="profile-section">
+        <h2>Education</h2>
+        {% for edu in education %}
+        <div class="profile-card">
+            <p class="profile-title">{{ edu.degree }}</p>
+            <p>{{ edu.institution }}</p>
+            <p class="profile-meta">{{ edu.start_year }} - {{ edu.end_year }}</p>
+        </div>
+        {% empty %}
+        <p>No education added.</p>
+        {% endfor %}
+    </div>
+
+    <div class="profile-section">
+        <h2>Experience</h2>
+        {% for exp in experience %}
+        <div class="profile-card">
+            <p class="profile-title">{{ exp.position }}</p>
+            <p>{{ exp.company }}</p>
+        </div>
+        {% empty %}
+        <p>No experience added.</p>
+        {% endfor %}
+    </div>
+
+    <div class="profile-section">
+        <h2>Skills</h2>
+        <div class="profile-skills">
+            {% for skill in skills %}
+            <span class="profile-skill-badge">{{ skill.name }}</span>
+            {% empty %}
+            <p>No skills added.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    {% for other in others %}
+    <div class="profile-section">
+        <h2>{{ other.title }}</h2>
+        <div class="profile-card">
+            <p class="profile-title">{{ other.name }}</p>
+            <p>{{ other.description }}</p>
+        </div>
+    </div>
+    {% endfor %}
+
+    <!-- BOTTOM AD -->
+    <div class="profile-ad-container">
+        <div class="profile-ad-box"><!-- Place Ad Space --></div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ username }} - Europass CV</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11pt;
+            color: #333;
+            margin: 40px;
+            line-height: 1.3;
+        }
+
+        /* Header: Name + Photo */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 20pt;
+            color: #005a9c;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .header img {
+            max-width: 120px;
+            max-height: 120px;
+            border-radius: 5px;
+        }
+
+        h2 {
+            font-size: 13pt;
+            font-weight: bold;
+            background-color: #dce6f1;
+            padding: 4px 8px;
+            margin-top: 25px;
+            margin-bottom: 5px;
+            border-left: 4px solid #005a9c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        table, th, td {
+            border: 1px solid #999;
+        }
+
+        th, td {
+            padding: 6px;
+            vertical-align: top;
+        }
+
+        .europass-table th {
+            background-color: #f2f2f2;
+            text-align: left;
+        }
+
+        ul {
+            margin: 5px 0 15px 20px;
+        }
+
+        .skills li {
+            list-style-type: disc;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            page-break-inside: avoid;
+        }
+
+        @media print {
+            .section { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h1>{{ username }}</h1>
+    <h1>{{ profile.full_name }}</h1>
+
+    {% if profile.image %}
+        <img src="{{ profile.image.url }}" width="120" style="margin-bottom:10px;">
+    {% endif %}
+</div>
+
+<!-- Personal Information -->
+{% if profile %}
+<h2>Personal Information</h2>
+<table class="europass-table">
+    <tr><th>Field</th><th>Details</th></tr>
+    <tr><td>Address</td><td>{{ profile.address }}</td></tr>
+    <tr><td>Phone</td><td>{{ profile.phone }}</td></tr>
+    <tr><td>Email</td><td>{{ profile.email }}</td></tr>
+    <tr><td>Website</td><td>{{ profile.website }}</td></tr>
+    <tr><td>LinkedIn</td><td>{{ profile.linkedin }}</td></tr>
+    <tr><td>GitHub</td><td>{{ profile.github }}</td></tr>
+    <tr><td>Profile Summary</td><td>{{ profile.summary }}</td></tr>
+</table>
+{% endif %}
+
+<!-- Work Experience -->
+{% if experience_list %}
+<h2>Work Experience</h2>
+{% for exp in experience_list %}
+<table class="europass-table">
+    <tr><th>Field</th><th>Details</th></tr>
+    <tr><td>Position</td><td>{{ exp.position }}</td></tr>
+    <tr><td>Employer</td><td>{{ exp.company }}</td></tr>
+    <tr><td>Period</td><td>{{ exp.start_date|date:"m/Y" }} – {% if exp.end_date %}{{ exp.end_date|date:"m/Y" }}{% else %}Present{% endif %}</td></tr>
+    {% if exp.description %}
+    <tr><td>Description</td><td>{{ exp.description }}</td></tr>
+    {% endif %}
+</table>
+{% endfor %}
+{% else %}
+<p>No work experience added.</p>
+{% endif %}
+
+<!-- Education -->
+{% if education_list %}
+<h2>Education and Training</h2>
+{% for edu in education_list %}
+<table class="europass-table">
+    <tr><th>Field</th><th>Details</th></tr>
+    <tr><td>Degree / Qualification</td><td>{{ edu.degree }}</td></tr>
+    <tr><td>Institution</td><td>{{ edu.institution }}</td></tr>
+    <tr><td>Period</td><td>{% if edu.start_year %}{{ edu.start_year }}/01{% endif %} – {% if edu.end_year %}{{ edu.end_year }}/12{% else %}Present{% endif %}</td></tr>
+    {% if edu.description %}
+    <tr><td>Description</td><td>{{ edu.description }}</td></tr>
+    {% endif %}
+</table>
+{% endfor %}
+{% else %}
+<p>No education added.</p>
+{% endif %}
+
+<!-- Skills -->
+{% if skill_categories %}
+<h2>Personal Skills</h2>
+{% for category, skills in skill_categories.items %}
+    {% if skills %}
+    <p><strong>{{ category }}</strong></p>
+    <ul class="skills">
+        {% for skill in skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+{% endfor %}
+{% endif %}
+
+<!-- Languages -->
+{% if profile.mother_tongue or profile.other_languages %}
+<h2>Languages</h2>
+<table class="europass-table">
+    <tr><th>Field</th><th>Details</th></tr>
+    {% if profile.mother_tongue %}
+    <tr><td>Mother Tongue</td><td>{{ profile.mother_tongue }}</td></tr>
+    {% endif %}
+    {% if profile.other_languages %}
+        {% for lang in profile.other_languages_list %}
+        <tr><td>Language</td><td>{{ lang }}</td></tr>
+        {% endfor %}
+    {% endif %}
+</table>
+{% endif %}
+
+<!-- Driving Licence / Certifications -->
+{% if profile.driving_licence or profile.certifications %}
+<h2>Driving Licence / Certifications</h2>
+{% if profile.driving_licence %}<p>{{ profile.driving_licence }}</p>{% endif %}
+{% if profile.certifications %}
+<ul>
+    {% for cert in profile.certifications_list %}
+        <li>{{ cert }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endif %}
+
+<!-- Additional Information -->
+{% if others %}
+<h2>Additional Information</h2>
+{% for other in others %}
+<p><strong>{{ other.title }}:</strong> {{ other.name }}</p>
+{% if other.description %}<p>{{ other.description }}</p>{% endif %}
+{% endfor %}
+{% endif %}
+
+</body>
+</html>
