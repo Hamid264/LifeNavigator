@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ✅ TOP AD -->
+<div class="leaderboard-ad-top">
+    <p><!-- place ad here --></p>
+</div>
+
+<div class="leaderboard-container">
+    
+    <div class="leaderboard-card">
+        
+        <h1 class="leaderboard-title">🏆 Leaderboard</h1>
+
+        <div class="leaderboard-table-wrapper">
+            <table class="leaderboard-table">
+                
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>User</th>
+                        <th>Score</th>
+                        <th>Level</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for player in players %}
+                    <tr>
+                        
+                        <td class="leaderboard-rank">
+                            {% if forloop.counter == 1 %} 🥇
+                            {% elif forloop.counter == 2 %} 🥈
+                            {% elif forloop.counter == 3 %} 🥉
+                            {% else %} {{ forloop.counter }}
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ player.user.username }}
+                            {% if player.user == request.user %}
+                                <span class="leaderboard-you">⭐ (You)</span>
+                            {% endif %}
+                        </td>
+
+                        <td><strong>{{ player.score }}</strong></td>
+
+                        <td>{{ player.current_level }}</td>
+
+                    </tr>
+
+                    <!-- OPTIONAL MID AD -->
+                    {% if forloop.counter == 5 %}
+                    <tr>
+                        <td colspan="4">
+                            <div class="leaderboard-ad-middle">
+                                <p><!-- place ad here --></p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endif %}
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No players yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="leaderboard-action">
+            <a href="{% url 'learn_english_with_game:start_game' %}" 
+               class="leaderboard-btn">
+                🎮 Play Again
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ✅ BOTTOM AD -->
+<div class="leaderboard-ad-bottom">
+    <p><!-- place ad here --></p>
+</div>
+
+{% endblock %}

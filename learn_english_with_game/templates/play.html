@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<!-- ✅ TOP AD (SAFE) -->
+<div class="play-game-ad-top">
+    <p><!-- Advertisement --></p>
+</div>
+
+<div class="play-game-container">
+
+    <h5>Player: {{ game.user.username }}</h5>
+
+    {% if question.example %}
+        <div class="play-game-example">
+            <h2>Example: {{ question.example }}</h2>
+        </div>
+    {% endif %}
+
+    <h3 class="play-game-word">
+        Word/Phrase: {{ question.word }}
+    </h3>
+
+    <div class="play-game-stats">
+        <span>Level: {{ game.current_level }}</span>
+        <span>Score: {{ game.score }}</span>
+        <span>Lives: {{ game.lives }}</span>
+    </div>
+
+    <form method="post" class="play-game-options">
+        {% csrf_token %}
+
+        {% for opt in options %}
+            <button type="submit" name="answer" value="{{ opt.id }}" class="play-option-button">
+                {{ opt.definition }}
+            </button>
+        {% endfor %}
+    </form>
+
+</div>
+
+<!-- ✅ BOTTOM AD (SAFE) -->
+<div class="play-game-ad-bottom">
+    <p><!-- Advertisement --></p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ✅ TOP AD (SAFE) -->
+<div class="game-over-ad-top">
+    <p><!-- place ad here --></p>
+</div>
+
+<div class="game-over-container">
+
+    <div class="game-over-card">
+        
+        <h2 class="game-over-title">Game Over 😢</h2>
+        
+        <p class="game-over-score">
+            Your Score: <strong>{{ game.score }}</strong>
+        </p>
+
+        <div class="game-over-actions">
+            
+            <a href="{% url 'learn_english_with_game:leaderboard' %}" 
+               class="game-over-btn game-over-btn-green">
+                View Leaderboard
+            </a>
+
+            <a href="{% url 'learn_english_with_game:start_game' %}" 
+               class="game-over-btn game-over-btn-blue">
+                Play Again
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ✅ BOTTOM AD (SAFE) -->
+<div class="game-over-ad-bottom">
+    <p><!-- place ad here --></p>
+</div>
+
+{% endblock %}
